@@ -2,6 +2,7 @@ import type { Locale } from "@/i18n/translations";
 import { homePath, interfaceCopy } from "@/i18n/interface";
 import { legalCopy, legalText } from "@/i18n/legal";
 import Link from "next/link";
+import { analyticsCopy } from "./analytics-copy";
 
 export default function PrivacyPolicy({ locale }: { locale: Locale }) {
   const copy = (key: keyof typeof legalCopy) => legalText(locale, key);
@@ -11,7 +12,6 @@ export default function PrivacyPolicy({ locale }: { locale: Locale }) {
         <h1 style={{ fontFamily: "var(--font-display)", fontSize: "2.5rem", color: "var(--color-deep)", marginBottom: "1rem" }}>
           {interfaceCopy[locale].privacy}
         </h1>
-        <p style={{ color: "var(--color-stone)", marginBottom: "2rem" }}>{copy("最后更新时间：2026年6月")}</p>
 
         <section style={{ marginBottom: "2rem" }}>
           <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.5rem", color: "var(--color-deep)", marginBottom: "1rem" }}>{copy("我们收集的信息")}</h2>
@@ -37,6 +37,12 @@ export default function PrivacyPolicy({ locale }: { locale: Locale }) {
         <section style={{ marginBottom: "2rem" }}>
           <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.5rem", color: "var(--color-deep)", marginBottom: "1rem" }}>{copy("第三方服务")}</h2>
           <p style={{ lineHeight: "1.8", color: "var(--color-earth-soft)" }}>{copy("我们的网站可能会使用第三方服务，例如谷歌地图（用于嵌入式地图和位置数据）、谷歌分析（用于流量分析）和 Unsplash（用于图片）。这些服务均有各自的隐私政策。")}</p>
+        </section>
+
+        <section style={{ marginBottom: "2rem" }}>
+          <h2 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>{analyticsCopy[locale].title}</h2>
+          <p style={{ lineHeight: "1.8" }}>{analyticsCopy[locale].disclosure}</p>
+          <p style={{ marginTop: "0.75rem" }}><Link className="underline" href={locale === "en" ? "/cookies" : `/${locale}/cookies`}>{interfaceCopy[locale].cookies}</Link></p>
         </section>
 
         <section style={{ marginBottom: "2rem" }}>
